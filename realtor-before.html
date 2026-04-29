@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sofia Reyes Real Estate - Springfield</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Georgia, serif; background: #f5f0eb; color: #333; font-size: 14px; }
+
+  .top-strip { background: #8b6914; color: #f5e6c8; text-align: center; padding: 7px; font-size: 12px; letter-spacing: 1px; }
+
+  header { background: white; border-bottom: 3px solid #8b6914; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .logo-area h1 { font-size: 26px; color: #5a3e1b; font-family: Georgia; }
+  .logo-area h1 span { color: #8b6914; }
+  .logo-area p { font-size: 11px; color: #999; letter-spacing: 2px; margin-top: 2px; }
+  .header-contact { text-align: right; font-size: 12px; color: #666; line-height: 1.8; }
+  .header-contact strong { color: #5a3e1b; font-size: 16px; display: block; }
+
+  nav { background: #5a3e1b; }
+  nav ul { list-style: none; display: flex; max-width: 980px; margin: 0 auto; }
+  nav ul li a { display: block; color: #e8d5b0; text-decoration: none; padding: 11px 18px; font-size: 12px; letter-spacing: 1px; font-family: Arial; transition: background 0.2s; }
+  nav ul li a:hover, nav ul li a.active { background: #8b6914; color: white; }
+
+  .hero-banner { background: linear-gradient(135deg, #5a3e1b 0%, #8b6914 100%); color: white; padding: 50px 24px; text-align: center; }
+  .hero-banner h2 { font-size: 28px; margin-bottom: 10px; font-family: Georgia; }
+  .hero-banner p { font-size: 14px; color: #e8d5b0; margin-bottom: 20px; line-height: 1.6; }
+  .hero-banner input { padding: 10px 14px; width: 300px; border: none; font-size: 14px; border-radius: 3px 0 0 3px; }
+  .hero-banner button { padding: 10px 18px; background: #8b6914; color: white; border: none; font-size: 14px; cursor: pointer; border-radius: 0 3px 3px 0; font-family: Arial; }
+
+  .page-wrap { max-width: 980px; margin: 20px auto; padding: 0 15px; display: grid; grid-template-columns: 1fr 250px; gap: 20px; }
+
+  .main { display: flex; flex-direction: column; gap: 20px; }
+
+  .section-box { background: white; border: 1px solid #ddd; padding: 24px; }
+  .section-box h3 { font-size: 18px; color: #5a3e1b; border-bottom: 2px solid #8b6914; padding-bottom: 8px; margin-bottom: 16px; font-family: Georgia; }
+  .section-box p { font-size: 13px; color: #555; line-height: 1.8; margin-bottom: 10px; }
+
+  .listings-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .listing-card { border: 1px solid #ddd; background: #faf8f5; }
+  .listing-img { background: #ddd; height: 130px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; font-family: Arial; }
+  .listing-info { padding: 10px; }
+  .listing-price { font-size: 16px; font-weight: bold; color: #5a3e1b; }
+  .listing-addr { font-size: 11px; color: #777; margin: 3px 0; font-family: Arial; }
+  .listing-details { font-size: 11px; color: #999; font-family: Arial; }
+
+  .about-row { display: flex; gap: 20px; align-items: flex-start; }
+  .about-photo { width: 160px; flex-shrink: 0; background: #e0d5c5; height: 200px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; font-family: Arial; border: 1px solid #ccc; }
+  .about-text p { font-size: 13px; color: #555; line-height: 1.8; margin-bottom: 10px; }
+
+  .testimonials-list { display: flex; flex-direction: column; gap: 12px; }
+  .testi { background: #faf8f5; border-left: 4px solid #8b6914; padding: 12px 16px; }
+  .testi p { font-size: 13px; color: #555; font-style: italic; line-height: 1.6; }
+  .testi cite { font-size: 11px; color: #8b6914; font-style: normal; font-weight: bold; display: block; margin-top: 6px; font-family: Arial; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 16px; }
+  .side-box { background: white; border: 1px solid #ddd; }
+  .side-title { background: #5a3e1b; color: #e8d5b0; padding: 9px 14px; font-size: 12px; font-weight: bold; letter-spacing: 1px; font-family: Arial; }
+  .side-body { padding: 14px; }
+  .side-body p { font-size: 12px; color: #555; line-height: 1.8; font-family: Arial; }
+  .contact-btn { display: block; background: #8b6914; color: white; text-align: center; padding: 10px; text-decoration: none; font-size: 13px; font-weight: bold; font-family: Arial; margin-top: 10px; }
+  .market-stat { display: flex; justify-content: space-between; font-size: 12px; font-family: Arial; padding: 5px 0; border-bottom: 1px solid #f0ebe3; color: #555; }
+  .market-stat span { font-weight: bold; color: #5a3e1b; }
+  .search-form input, .search-form select { width: 100%; padding: 7px; border: 1px solid #ccc; margin-bottom: 8px; font-size: 12px; font-family: Arial; }
+  .search-form button { width: 100%; padding: 9px; background: #8b6914; color: white; border: none; font-size: 13px; cursor: pointer; font-family: Arial; }
+
+  footer { background: #5a3e1b; color: #c0a870; text-align: center; padding: 20px; font-size: 12px; margin-top: 20px; font-family: Arial; }
+  footer a { color: #e8d5b0; }
+</style>
+</head>
+<body>
+
+<div class="top-strip">SOFIA REYES REAL ESTATE &nbsp;|&nbsp; SPRINGFIELD'S TRUSTED REALTOR SINCE 2005 &nbsp;|&nbsp; DRE# 01924837</div>
+
+<header>
+  <div class="logo-area">
+    <h1>Sofia <span>Reyes</span></h1>
+    <p>REALTOR® — SPRINGFIELD & SURROUNDING AREAS</p>
+  </div>
+  <div class="header-contact">
+    <strong>(555) 246-8013</strong>
+    sofia@sofiareyes-realty.com<br>
+    Keller Williams Springfield
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#">Buy</a></li>
+    <li><a href="#">Sell</a></li>
+    <li><a href="#">Listings</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero-banner">
+  <h2>Find Your Dream Home in Springfield</h2>
+  <p>Search thousands of listings with Springfield's most trusted real estate professional.</p>
+  <div>
+    <input type="text" placeholder="Enter address, city, or ZIP..." />
+    <button>Search Homes</button>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <div class="main">
+
+    <div class="section-box">
+      <h3>Featured Listings</h3>
+      <div class="listings-grid">
+        <div class="listing-card">
+          <div class="listing-img">[ Photo ]</div>
+          <div class="listing-info">
+            <div class="listing-price">$385,000</div>
+            <div class="listing-addr">124 Maple Ave, Springfield</div>
+            <div class="listing-details">3 bed • 2 bath • 1,840 sqft</div>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-img">[ Photo ]</div>
+          <div class="listing-info">
+            <div class="listing-price">$529,000</div>
+            <div class="listing-addr">88 Elmwood Dr, Springfield</div>
+            <div class="listing-details">4 bed • 3 bath • 2,400 sqft</div>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-img">[ Photo ]</div>
+          <div class="listing-info">
+            <div class="listing-price">$299,000</div>
+            <div class="listing-addr">310 Birch St, Millbrook</div>
+            <div class="listing-details">2 bed • 2 bath • 1,350 sqft</div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:12px;font-size:11px;color:#999;font-family:Arial;">Showing 3 of 47 active listings. <a href="#" style="color:#8b6914;">View all listings →</a></p>
+    </div>
+
+    <div class="section-box">
+      <h3>About Sofia</h3>
+      <div class="about-row">
+        <div class="about-photo">[ Headshot ]</div>
+        <div class="about-text">
+          <p>Sofia Reyes has been helping families buy and sell homes in the Springfield area for nearly 20 years. With over $85 million in closed transactions and hundreds of satisfied clients, Sofia brings unmatched local market knowledge and a personal touch to every deal.</p>
+          <p>Sofia is a certified Negotiation Expert (CNE), Luxury Homes Specialist, and consistent top-10 agent at Keller Williams Springfield. Whether you're a first-time buyer or selling a family estate, Sofia will guide you every step of the way.</p>
+          <p style="font-size:12px;color:#999;font-family:Arial;">Languages: English, Spanish</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h3>What Clients Say</h3>
+      <div class="testimonials-list">
+        <div class="testi">
+          <p>"Sofia made buying our first home so easy. She was patient, knowledgeable, and got us a great deal below asking price!"</p>
+          <cite>— The Johnson Family, Springfield</cite>
+        </div>
+        <div class="testi">
+          <p>"Sold our home in 11 days. Sofia's marketing and negotiating skills are second to none. Highly recommend!"</p>
+          <cite>— Mark & Carol D., Millbrook</cite>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sidebar">
+    <div class="side-box">
+      <div class="side-title">📞 CONTACT SOFIA</div>
+      <div class="side-body">
+        <p><strong>Phone:</strong> (555) 246-8013<br>
+        <strong>Email:</strong> sofia@sofiareyes-realty.com<br>
+        <strong>Office:</strong> Keller Williams Springfield<br>
+        789 Commerce Blvd, Springfield IL</p>
+        <a href="#" class="contact-btn">Send a Message</a>
+      </div>
+    </div>
+
+    <div class="side-box">
+      <div class="side-title">🔍 QUICK SEARCH</div>
+      <div class="side-body">
+        <div class="search-form">
+          <input type="text" placeholder="City or ZIP" />
+          <select><option>Any Price</option><option>Under $300k</option><option>$300k–$500k</option><option>$500k+</option></select>
+          <select><option>Any Beds</option><option>2+ Beds</option><option>3+ Beds</option><option>4+ Beds</option></select>
+          <button>Search Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-box">
+      <div class="side-title">📊 MARKET SNAPSHOT</div>
+      <div class="side-body">
+        <div class="market-stat">Avg. List Price <span>$418,000</span></div>
+        <div class="market-stat">Avg. Days on Market <span>24 days</span></div>
+        <div class="market-stat">Active Listings <span>147</span></div>
+        <div class="market-stat">Sold This Month <span>63</span></div>
+        <p style="margin-top:10px;font-size:11px;color:#aaa;">Data updated March 2023</p>
+      </div>
+    </div>
+
+    <div class="side-box">
+      <div class="side-title">🏆 CREDENTIALS</div>
+      <div class="side-body">
+        <p>✔ Realtor® since 2005<br>
+        ✔ $85M+ in closed sales<br>
+        ✔ Top 10 KW Springfield<br>
+        ✔ CNE Certified<br>
+        ✔ Luxury Homes Specialist<br>
+        ✔ DRE# 01924837</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2023 Sofia Reyes Real Estate | Keller Williams Springfield | DRE# 01924837 | <a href="#">Privacy Policy</a> | <a href="#">Sitemap</a></p>
+</footer>
+
+</body>
+</html>

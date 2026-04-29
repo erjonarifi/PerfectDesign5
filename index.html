@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digital Made Right – Build. Grow. Rank. Succeed.</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; color: #1a1a1a; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; background: white;
+      border-bottom: 1px solid #e5e7eb; z-index: 999;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-dmr { color: #0052CC; font-weight: 700; font-size: 22px; }
+    .logo-name { color: #1a1a1a; font-weight: 600; font-size: 14px; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      text-decoration: none; color: #1a1a1a; font-size: 14px; font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: #0052CC; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; width: 30px; height: 22px; position: relative; flex-direction: column; justify-content: space-between; padding: 0; }
+    .hamburger span {
+      display: block; height: 3px; width: 100%; background: #1a1a1a;
+      border-radius: 3px; transition: all 0.35s ease;
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
+    .mobile-menu {
+      flex-direction: column; background: white;
+      border-top: 1px solid #e5e7eb;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      opacity: 0; display: flex;
+    }
+    .mobile-menu.open { max-height: 400px; opacity: 1; }
+    .mobile-menu a {
+      padding: 16px 24px; text-decoration: none; color: #1a1a1a;
+      font-size: 15px; font-weight: 500; border-bottom: 1px solid #e5e7eb;
+      transition: color 0.2s, background 0.2s; display: block;
+    }
+    .mobile-menu a:hover { color: #0052CC; background: #f8f9fa; }
+
+    /* HERO */
+    #home {
+      padding: 140px 24px 80px;
+      background: linear-gradient(135deg, #0052CC 0%, #1a1a1a 100%);
+      color: white; text-align: center;
+      animation: fadeIn 0.7s ease-in;
+    }
+    #home h1 { font-size: 52px; font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+    #home p { font-size: 18px; margin-bottom: 36px; opacity: 0.92; line-height: 1.7; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .btn-white {
+      background: white; color: #0052CC; padding: 14px 36px;
+      border: none; border-radius: 8px; font-size: 16px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-white:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+    /* SECTIONS */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      font-size: 36px; font-weight: 800; text-align: center;
+      margin-bottom: 12px; color: #1a1a1a;
+    }
+    .section-sub {
+      text-align: center; color: #666; margin-bottom: 48px;
+      font-size: 16px; line-height: 1.6;
+    }
+
+    /* SERVICES */
+    #services { background: white; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card {
+      background: white; border: 1px solid #e5e7eb;
+      border-radius: 12px; padding: 28px;
+      transition: all 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 82, 204, 0.12);
+    }
+    .card h3 { color: #0052CC; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .card p { color: #555; line-height: 1.7; font-size: 15px; }
+
+    /* PORTFOLIO */
+    #portfolio { background: #f8f9fa; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+    .portfolio-card {
+      background: white; border: 1px solid #e5e7eb;
+      border-radius: 12px; overflow: hidden;
+      transition: all 0.3s;
+    }
+    .portfolio-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+    .portfolio-img {
+      height: 180px; display: flex; align-items: center;
+      justify-content: center; font-size: 48px; color: #0052CC; opacity: 0.5;
+    }
+    .portfolio-img.a { background: linear-gradient(135deg, #0052CC30, #1a1a1a15); }
+    .portfolio-img.b { background: linear-gradient(135deg, #0052CC15, #1a1a1a30); }
+    .portfolio-img.c { background: linear-gradient(135deg, #0052CC25, #1a1a1a20); }
+    .portfolio-info { padding: 16px; }
+    .portfolio-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .portfolio-info p { font-size: 14px; color: #666; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      font-size: 11px; font-weight: 700; margin-bottom: 8px;
+      background: #e0edff; color: #0052CC;
+    }
+
+    /* PRICING */
+    #pricing { background: white; }
+    .pricing-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px; align-items: stretch;
+    }
+    .pricing-card {
+      border: 1px solid #e5e7eb; border-radius: 16px;
+      padding: 32px 24px; position: relative;
+      background: white; transition: all 0.3s;
+      display: flex; flex-direction: column;
+    }
+    .pricing-card:hover { box-shadow: 0 12px 30px rgba(0,82,204,0.1); }
+    .pricing-card.popular {
+      background: #0052CC; color: white;
+      border: none; transform: scale(1.05);
+      box-shadow: 0 16px 40px rgba(0,82,204,0.3);
+    }
+    .popular-badge {
+      position: absolute; top: -14px; left: 50%;
+      transform: translateX(-50%);
+      background: #FFD700; color: #1a1a1a;
+      padding: 5px 16px; border-radius: 20px;
+      font-size: 12px; font-weight: 800; white-space: nowrap;
+    }
+    .plan-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .plan-price { font-size: 38px; font-weight: 800; margin-bottom: 4px; }
+    .plan-period { font-size: 13px; opacity: 0.7; margin-bottom: 24px; }
+    .plan-features { list-style: none; margin-bottom: 32px; flex: 1; }
+    .plan-features li {
+      padding: 8px 0; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.06);
+      display: flex; gap: 10px; align-items: center;
+    }
+    .pricing-card.popular .plan-features li { border-color: rgba(255,255,255,0.15); }
+    .check { color: #0052CC; font-weight: 900; font-size: 16px; flex-shrink: 0; }
+    .pricing-card.popular .check { color: #FFD700; }
+    .cross { color: #ccc; font-weight: 700; font-size: 18px; flex-shrink: 0; }
+    .pricing-card.popular .cross { color: rgba(255,255,255,0.25); }
+    .feat-off { opacity: 0.35; }
+    .btn-blue {
+      width: 100%; padding: 14px; border-radius: 8px; border: none;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      background: #0052CC; color: white;
+      transition: all 0.3s; text-align: center; display: block;
+      text-decoration: none; margin-top: auto;
+    }
+    .btn-blue:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-outline {
+      width: 100%; padding: 14px; border-radius: 8px;
+      border: none; font-size: 15px; font-weight: 700; cursor: pointer;
+      background: white; color: #0052CC;
+      transition: all 0.3s; text-align: center; display: block;
+      text-decoration: none; margin-top: auto;
+    }
+    .btn-outline:hover { opacity: 0.88; transform: translateY(-2px); }
+    .pricing-note {
+      text-align: center; color: #888; font-size: 13px; margin-top: 32px;
+    }
+
+    /* CONTACT */
+    #contact { background: #f8f9fa; }
+    .contact-form {
+      max-width: 640px; margin: 0 auto;
+      background: white; border: 1px solid #e5e7eb;
+      border-radius: 16px; padding: 40px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-weight: 600; margin-bottom: 8px;
+      font-size: 14px; color: #1a1a1a;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 16px;
+      border: 1px solid #e5e7eb; border-radius: 8px;
+      font-size: 15px; font-family: inherit;
+      transition: border-color 0.3s; outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: #0052CC; }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .btn-submit {
+      width: 100%; padding: 15px; background: #0052CC; color: white;
+      border: none; border-radius: 8px; font-size: 16px; font-weight: 700;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .btn-submit:hover { opacity: 0.9; transform: translateY(-2px); }
+    .success-msg {
+      display: none; background: #e0f7ea; border: 1px solid #a8e6c1;
+      color: #1a6b3c; padding: 16px; border-radius: 8px;
+      text-align: center; font-weight: 600; margin-top: 16px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1a1a1a; color: white;
+      text-align: center; padding: 28px;
+      font-size: 14px; line-height: 1.8;
+    }
+    footer span { color: #0052CC; font-weight: 700; }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #home h1 { font-size: 34px; }
+      .grid-2, .grid-3, .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.popular { transform: scale(1); }
+      .contact-form { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <img src="DMR.png" alt="Digital Made Right" style="height: 50px; width: auto;" />
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+    <a href="#pricing" onclick="closeMenu()">Pricing</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="section-inner">
+    <h1>Build. Grow. Rank. Succeed.</h1>
+    <p>Professional websites and social media pages that drive real results for your business. Affordable, fast, and designed to convert.</p>
+    <a href="#contact" class="btn-white">Get Started Today</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <h2 class="section-title">What We Offer</h2>
+    <p class="section-sub">Everything your business needs to grow online — under one roof.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Custom Websites</h3>
+        <p>Modern, fast, conversion-focused websites built for your business. Fully responsive and optimized to show up on Google.</p>
+      </div>
+      <div class="card">
+        <h3>Social Media Pages</h3>
+        <p>Professional Facebook & Instagram pages designed and set up to grow your audience and keep customers engaged.</p>
+      </div>
+      <div class="card">
+        <h3>Ongoing Support</h3>
+        <p>After launch, we provide video calls, updates, and technical help so your online presence always stays sharp.</p>
+      </div>
+      <div class="card">
+        <h3>Affordable Packages</h3>
+        <p>Quality digital services that fit any budget. No hidden fees, no confusing contracts — just honest work and real value.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <h2 class="section-title">Recent Projects</h2>
+    <p class="section-sub">Real results for real businesses.</p>
+    <div class="grid-3">
+      <a href="dental-comparison.html" class="portfolio-card" style="text-decoration:none;color:inherit;display:block;">
+        <div style="height:180px;overflow:hidden;position:relative;background:#fff;border-radius:12px 12px 0 0;">
+          <iframe src="dental-after.html" scrolling="no" style="width:1100px;height:700px;border:none;transform:scale(0.28);transform-origin:top left;pointer-events:none;"></iframe>
+          <div style="position:absolute;bottom:10px;right:10px;background:#0052CC;color:white;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;">View Case Study →</div>
+        </div>
+        <div class="portfolio-info">
+          <span class="badge">Website + Booking</span>
+          <h3>Local Dental Practice</h3>
+          <p>Clean professional site with appointment booking and FAQ section. <span style="color:#0052CC;font-weight:600;">See before & after →</span></p>
+        </div>
+      </a>
+      <a href="plumbing-comparison.html" class="portfolio-card" style="text-decoration:none;color:inherit;display:block;">
+        <div style="height:180px;overflow:hidden;position:relative;background:#1a1a1a;border-radius:12px 12px 0 0;">
+          <iframe src="plumbing-after.html" scrolling="no" style="width:1100px;height:700px;border:none;transform:scale(0.28);transform-origin:top left;pointer-events:none;"></iframe>
+          <div style="position:absolute;bottom:10px;right:10px;background:#f97316;color:white;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;">View Case Study →</div>
+        </div>
+        <div class="portfolio-info">
+          <span class="badge" style="background:#fff3e8;color:#f97316;">Website + SEO</span>
+          <h3>Local Plumbing Business</h3>
+          <p>Modern site with emergency CTA, lead form & reviews. <span style="color:#f97316;font-weight:600;">See before & after →</span></p>
+        </div>
+      </a>
+      <a href="realtor-comparison.html" class="portfolio-card" style="text-decoration:none;color:inherit;display:block;">
+        <div style="height:180px;overflow:hidden;position:relative;background:#f0fdf4;border-radius:12px 12px 0 0;">
+          <iframe src="realtor-after.html" scrolling="no" style="width:1100px;height:700px;border:none;transform:scale(0.28);transform-origin:top left;pointer-events:none;"></iframe>
+          <div style="position:absolute;bottom:10px;right:10px;background:#15803d;color:white;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;">View Case Study →</div>
+        </div>
+        <div class="portfolio-info">
+          <span class="badge" style="background:#dcfce7;color:#15803d;">Website + Facebook</span>
+          <h3>Real Estate Agent</h3>
+          <p>Personal brand website built for lead generation and listings. <span style="color:#15803d;font-weight:600;">See before & after →</span></p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <h2 class="section-title">Simple, Transparent Pricing</h2>
+    <p class="section-sub">Pick the plan that fits your business. No surprises, no hidden fees.</p>
+    <div class="pricing-grid">
+
+      <!-- Starter -->
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">$499</div>
+        <div class="plan-period">one-time payment</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Professional Website</li>
+          <li><span class="check">✓</span> Mobile Friendly</li>
+          <li><span class="check">✓</span> Contact Form</li>
+          <li><span class="check">✓</span> Training Videos</li>
+          <li><span class="check">✓</span> Email Support</li>
+          <li><span class="cross">✕</span> <span class="feat-off">Facebook Page Setup</span></li>
+          <li><span class="cross">✕</span> <span class="feat-off">Instagram Page Setup</span></li>
+          <li><span class="cross">✕</span> <span class="feat-off">SEO Optimization</span></li>
+          <li><span class="cross">✕</span> <span class="feat-off">Advanced Branding</span></li>
+          <li><span class="cross">✕</span> <span class="feat-off">Monthly Check-ins</span></li>
+        </ul>
+        <a href="#contact" class="btn-blue">Get Started</a>
+      </div>
+
+      <!-- Standard (Popular) -->
+      <div class="pricing-card popular">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <div class="plan-name">Standard</div>
+        <div class="plan-price">$999</div>
+        <div class="plan-period">one-time payment</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Professional Website</li>
+          <li><span class="check">✓</span> Mobile Friendly</li>
+          <li><span class="check">✓</span> Contact Form</li>
+          <li><span class="check">✓</span> Training Videos</li>
+          <li><span class="check">✓</span> Email Support</li>
+          <li><span class="check">✓</span> Facebook Page Setup</li>
+          <li><span class="check">✓</span> Instagram Page Setup</li>
+          <li><span class="check">✓</span> SEO Optimization</li>
+          <li><span class="cross">✕</span> <span class="feat-off">Advanced Branding</span></li>
+          <li><span class="cross">✕</span> <span class="feat-off">Monthly Check-ins</span></li>
+        </ul>
+        <a href="#contact" class="btn-outline">Get Started</a>
+      </div>
+
+      <!-- Premium -->
+      <div class="pricing-card">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">$1,199</div>
+        <div class="plan-period">one-time payment</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Professional Website</li>
+          <li><span class="check">✓</span> Mobile Friendly</li>
+          <li><span class="check">✓</span> Contact Form</li>
+          <li><span class="check">✓</span> Training Videos</li>
+          <li><span class="check">✓</span> Email Support</li>
+          <li><span class="check">✓</span> Facebook Page Setup</li>
+          <li><span class="check">✓</span> Instagram Page Setup</li>
+          <li><span class="check">✓</span> SEO Optimization</li>
+          <li><span class="check">✓</span> Advanced Branding</li>
+          <li><span class="check">✓</span> Monthly Check-ins</li>
+        </ul>
+        <a href="#contact" class="btn-blue">Get Started</a>
+      </div>
+
+    </div>
+    <p class="pricing-note">All packages include a post-purchase video call to get you started. Custom quotes available for unique projects.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <h2 class="section-title">Let's Get Started</h2>
+    <p class="section-sub">Fill out the form and we'll get back to you within 24 hours.</p>
+    <div class="contact-form">
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Smith" required />
+        </div>
+        <div class="form-group">
+          <label>Business Name</label>
+          <input type="text" placeholder="Your Business" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="john@yourbusiness.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone (optional)</label>
+          <input type="tel" placeholder="(555) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label>What do you need?</label>
+          <select required>
+            <option value="">Select a service...</option>
+            <option>Website Only</option>
+            <option>Social Media Pages Only</option>
+            <option>Website + Social Media</option>
+            <option>Not sure yet — let's talk</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell us about your project</label>
+          <textarea placeholder="Share some details about your business and what you're looking for..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+        <div class="success-msg" id="successMsg">
+          ✅ Message sent! We'll be in touch within 24 hours.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><span>Digital Made Right</span> &nbsp;|&nbsp; Build. Grow. Rank. Succeed.</p>
+  <p style="margin-top:8px; opacity:0.5; font-size:12px;">© 2025 Digital Made Right. All rights reserved.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const burger = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    burger.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('successMsg').style.display = 'block';
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>

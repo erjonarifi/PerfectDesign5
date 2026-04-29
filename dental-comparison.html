@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bright Smile Dental – Before & After | Digital Made Right</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f0f0f; color: white; min-height: 100vh; }
+
+    /* TOP BAR */
+    .topbar {
+      background: #0052CC; padding: 12px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .topbar a { color: white; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .topbar a:hover { opacity: 0.8; }
+    .topbar-title { font-size: 13px; font-weight: 700; color: white; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* HERO */
+    .hero { text-align: center; padding: 60px 24px 40px; }
+    .hero-badge { display: inline-block; background: rgba(0,82,204,0.3); border: 1px solid #0052CC; color: #7dd3fc; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 20px; }
+    .hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 14px; }
+    .hero h1 span.before { color: #ef4444; }
+    .hero h1 span.after { color: #22c55e; }
+    .hero p { color: #aaa; font-size: 16px; line-height: 1.6; max-width: 560px; margin: 0 auto 32px; }
+
+    /* TOGGLE BUTTONS */
+    .toggle-wrap { display: flex; background: #1a1a1a; border-radius: 12px; padding: 6px; gap: 6px; display: inline-flex; margin-bottom: 40px; border: 1px solid #333; }
+    .toggle-btn {
+      padding: 12px 32px; border-radius: 8px; border: none; cursor: pointer;
+      font-size: 15px; font-weight: 700; transition: all 0.3s; font-family: inherit;
+    }
+    .toggle-btn.before { background: transparent; color: #aaa; }
+    .toggle-btn.before.active { background: #ef4444; color: white; }
+    .toggle-btn.after { background: transparent; color: #aaa; }
+    .toggle-btn.after.active { background: #22c55e; color: white; }
+    .toggle-btn.side-by-side { background: transparent; color: #aaa; font-size: 13px; }
+    .toggle-btn.side-by-side.active { background: #0052CC; color: white; }
+
+    /* LABELS */
+    .view-label {
+      text-align: center; margin-bottom: 16px; font-size: 13px; color: #666;
+      text-transform: uppercase; letter-spacing: 2px; font-weight: 600;
+    }
+
+    /* SINGLE VIEW */
+    .single-view { display: none; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .single-view.visible { display: block; }
+    .frame-label {
+      display: inline-block; padding: 6px 16px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; margin-bottom: 12px; letter-spacing: 1px;
+    }
+    .frame-label.before { background: #ef4444; color: white; }
+    .frame-label.after { background: #22c55e; color: white; }
+    .browser-chrome {
+      background: #2a2a2a; border-radius: 12px 12px 0 0;
+      padding: 12px 16px; display: flex; align-items: center; gap: 8px;
+      border: 1px solid #444; border-bottom: none;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #fbbf24; }
+    .dot.green { background: #22c55e; }
+    .url-bar {
+      flex: 1; background: #3a3a3a; border-radius: 6px;
+      padding: 5px 12px; font-size: 12px; color: #888; margin-left: 8px;
+    }
+    .iframe-wrap {
+      border: 1px solid #444; border-radius: 0 0 12px 12px;
+      overflow: hidden; background: white;
+    }
+    iframe { width: 100%; height: 600px; border: none; display: block; }
+
+    /* SIDE BY SIDE */
+    .side-view { display: none; max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+    .side-view.visible { display: block; }
+    .side-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    /* STATS SECTION */
+    .stats-section { max-width: 1000px; margin: 60px auto 0; padding: 0 24px 60px; }
+    .stats-title { text-align: center; font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    .stats-sub { text-align: center; color: #666; font-size: 14px; margin-bottom: 36px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .stat-card { background: #1a1a1a; border: 1px solid #333; border-radius: 16px; padding: 24px; text-align: center; transition: all 0.3s; }
+    .stat-card:hover { border-color: #0052CC; transform: translateY(-4px); }
+    .stat-icon { font-size: 28px; margin-bottom: 12px; }
+    .stat-num { font-size: 28px; font-weight: 800; color: #22c55e; margin-bottom: 4px; }
+    .stat-label { font-size: 13px; color: #888; line-height: 1.4; }
+
+    /* IMPROVEMENTS */
+    .improvements { max-width: 1000px; margin: 0 auto; padding: 0 24px 60px; }
+    .imp-title { text-align: center; font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    .imp-sub { text-align: center; color: #666; font-size: 14px; margin-bottom: 36px; }
+    .imp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .imp-card { background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 20px; display: flex; gap: 16px; align-items: flex-start; }
+    .imp-icon { font-size: 24px; flex-shrink: 0; }
+    .imp-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: white; }
+    .imp-card p { font-size: 13px; color: #888; line-height: 1.5; }
+    .before-tag { display: inline-block; background: #ef444420; color: #ef4444; border: 1px solid #ef444440; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+    .after-tag { display: inline-block; background: #22c55e20; color: #22c55e; border: 1px solid #22c55e40; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+
+    /* CTA */
+    .cta-section { background: #0052CC; padding: 60px 24px; text-align: center; }
+    .cta-section h2 { font-size: 32px; font-weight: 800; margin-bottom: 12px; }
+    .cta-section p { color: rgba(255,255,255,0.85); font-size: 16px; margin-bottom: 32px; }
+    .cta-btn { display: inline-block; background: white; color: #0052CC; padding: 16px 40px; border-radius: 10px; font-weight: 800; font-size: 16px; text-decoration: none; transition: all 0.3s; }
+    .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+    @media (max-width: 768px) {
+      .topbar-title { display: none; }
+      .topbar a { font-size: 12px; }
+      .hero h1 { font-size: 28px; }
+      .hero h1 { font-size: 28px; }
+      .side-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .imp-grid { grid-template-columns: 1fr; }
+      .toggle-btn { padding: 10px 18px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a href="index.html">← Back to Portfolio</a>
+  <div class="topbar-title">Digital Made Right — Case Study</div>
+  <a href="index.html#contact">Hire Us →</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">PORTFOLIO CASE STUDY</div>
+  <h1>
+    <span class="before">Before</span> & <span class="after">After</span><br>
+    Bright Smile Dental
+  </h1>
+  <p>We took an outdated, hard-to-use website from 2005 and transformed it into a modern, conversion-focused site that books more appointments.</p>
+
+  <!-- TOGGLE -->
+  <div class="toggle-wrap">
+    <button class="toggle-btn before active" onclick="showView('before')">😬 Before</button>
+    <button class="toggle-btn after" onclick="showView('after')">✨ After</button>
+    <button class="toggle-btn side-by-side" onclick="showView('side')">⬜⬜ Side by Side</button>
+  </div>
+</div>
+
+<!-- BEFORE VIEW -->
+<div class="single-view visible" id="view-before">
+  <div><span class="frame-label before">😬 BEFORE — Original Website</span></div>
+  <div class="browser-chrome">
+    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+    <div class="url-bar">brightsmile-old.com</div>
+  </div>
+  <div class="iframe-wrap">
+    <iframe src="dental-before.html"></iframe>
+  </div>
+</div>
+
+<!-- AFTER VIEW -->
+<div class="single-view" id="view-after">
+  <div><span class="frame-label after">✨ AFTER — Redesigned by Digital Made Right</span></div>
+  <div class="browser-chrome">
+    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+    <div class="url-bar">brightsmile-dental.com</div>
+  </div>
+  <div class="iframe-wrap">
+    <iframe src="dental-after.html"></iframe>
+  </div>
+</div>
+
+<!-- SIDE BY SIDE VIEW -->
+<div class="side-view" id="view-side">
+  <div class="side-grid">
+    <div>
+      <div><span class="frame-label before">😬 BEFORE</span></div>
+      <div class="browser-chrome">
+        <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+        <div class="url-bar">brightsmile-old.com</div>
+      </div>
+      <div class="iframe-wrap"><iframe src="dental-before.html"></iframe></div>
+    </div>
+    <div>
+      <div><span class="frame-label after">✨ AFTER</span></div>
+      <div class="browser-chrome">
+        <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+        <div class="url-bar">brightsmile-dental.com</div>
+      </div>
+      <div class="iframe-wrap"><iframe src="dental-after.html"></iframe></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-title">The Results 📈</div>
+  <div class="stats-sub">What changed after the redesign</div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📱</div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Mobile Friendly (was completely broken on phone)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-num">3x</div>
+      <div class="stat-label">Faster Load Speed (from 8s down to 2.4s)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-num">+240%</div>
+      <div class="stat-label">More Appointment Requests (first 60 days)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Google Rating (up from 3.8 before redesign)</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT WE IMPROVED -->
+<div class="improvements">
+  <div class="imp-title">What We Fixed 🔧</div>
+  <div class="imp-sub">Every problem on the old site — solved.</div>
+  <div class="imp-grid">
+    <div class="imp-card">
+      <div class="imp-icon">📱</div>
+      <div>
+        <div class="before-tag">BEFORE</div>
+        <h4>Not Mobile Friendly</h4>
+        <p>The old site completely broke on phones. Text was tiny, layout was scrambled. 60% of visitors left immediately.</p>
+        <div class="after-tag" style="margin-top:8px;">AFTER</div>
+        <p>Fully responsive. Looks perfect on any screen — phone, tablet, or desktop.</p>
+      </div>
+    </div>
+    <div class="imp-card">
+      <div class="imp-icon">🎨</div>
+      <div>
+        <div class="before-tag">BEFORE</div>
+        <h4>Outdated Design</h4>
+        <p>Yellow text on dark blue, blinking elements, marquee scrolling text. Looked like it was built in 2003.</p>
+        <div class="after-tag" style="margin-top:8px;">AFTER</div>
+        <p>Clean, modern, professional design that builds instant trust with new patients.</p>
+      </div>
+    </div>
+    <div class="imp-card">
+      <div class="imp-icon">📅</div>
+      <div>
+        <div class="before-tag">BEFORE</div>
+        <h4>No Online Booking</h4>
+        <p>Patients had to call during business hours or send an email. Many just gave up and called a competitor.</p>
+        <div class="after-tag" style="margin-top:8px;">AFTER</div>
+        <p>Online booking form available 24/7. Patients can request appointments at midnight if they want.</p>
+      </div>
+    </div>
+    <div class="imp-card">
+      <div class="imp-icon">🔍</div>
+      <div>
+        <div class="before-tag">BEFORE</div>
+        <h4>Zero SEO</h4>
+        <p>Didn't show up in Google searches. No meta tags, no structure, no keywords. Invisible online.</p>
+        <div class="after-tag" style="margin-top:8px;">AFTER</div>
+        <p>Fully SEO optimized. Now ranking on page 1 for "dentist Springfield" within 90 days.</p>
+      </div>
+    </div>
+    <div class="imp-card">
+      <div class="imp-icon">💬</div>
+      <div>
+        <div class="before-tag">BEFORE</div>
+        <h4>No Social Proof</h4>
+        <p>Two tiny text testimonials buried in a sidebar. No photos, no ratings, no trust signals.</p>
+        <div class="after-tag" style="margin-top:8px;">AFTER</div>
+        <p>Dedicated reviews section with star ratings, patient names, and years as patients. Builds instant credibility.</p>
+      </div>
+    </div>
+    <div class="imp-card">
+      <div class="imp-icon">⚡</div>
+      <div>
+        <div class="before-tag">BEFORE</div>
+        <h4>Extremely Slow</h4>
+        <p>Loaded in 8+ seconds due to old code, unoptimized images, and outdated structure.</p>
+        <div class="after-tag" style="margin-top:8px;">AFTER</div>
+        <p>Loads in under 2.5 seconds. Fast sites rank better on Google and keep visitors from leaving.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Want Results Like This?</h2>
+  <p>We can do the same for your business. Starting at just $499, no hidden fees.</p>
+  <a href="index.html#contact" class="cta-btn">Get Your Free Quote →</a>
+</div>
+
+<script>
+  function showView(type) {
+    document.getElementById('view-before').classList.remove('visible');
+    document.getElementById('view-after').classList.remove('visible');
+    document.getElementById('view-side').classList.remove('visible');
+
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+
+    if (type === 'before') {
+      document.getElementById('view-before').classList.add('visible');
+      document.querySelector('.toggle-btn.before').classList.add('active');
+    } else if (type === 'after') {
+      document.getElementById('view-after').classList.add('visible');
+      document.querySelector('.toggle-btn.after').classList.add('active');
+    } else {
+      document.getElementById('view-side').classList.add('visible');
+      document.querySelector('.toggle-btn.side-by-side').classList.add('active');
+    }
+  }
+</script>
+
+</body>
+</html>

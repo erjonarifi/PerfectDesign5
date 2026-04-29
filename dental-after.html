@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bright Smile Dental – Springfield's Premier Dental Care</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; color: #1a1a1a; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; width: 100%; background: white; border-bottom: 1px solid #e5e7eb; z-index: 999; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .logo-text { font-size: 22px; font-weight: 800; color: #0077cc; }
+    .logo-text span { color: #1a1a1a; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { text-decoration: none; color: #444; font-size: 14px; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: #0077cc; }
+    .nav-cta { background: #0077cc; color: white !important; padding: 10px 20px; border-radius: 8px; font-weight: 700 !important; transition: all 0.3s !important; }
+    .nav-cta:hover { background: #005fa3 !important; transform: translateY(-2px); }
+
+    /* HERO */
+    #home { padding: 130px 24px 80px; background: linear-gradient(135deg, #0077cc 0%, #003d66 100%); color: white; }
+    .hero-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 60px; }
+    .hero-text { flex: 1; }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,0.15); color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 20px; }
+    .hero-text h1 { font-size: 48px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+    .hero-text h1 span { color: #7dd3fc; }
+    .hero-text p { font-size: 17px; opacity: 0.9; line-height: 1.7; margin-bottom: 32px; max-width: 480px; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: white; color: #0077cc; padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; transition: all 0.3s; display: inline-block; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-secondary { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.6); padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; transition: all 0.3s; display: inline-block; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: white; }
+    .hero-card { background: white; border-radius: 20px; padding: 32px; width: 300px; flex-shrink: 0; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+    .hero-card h3 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 20px; }
+    .stat { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid #f0f0f0; }
+    .stat:last-child { border: none; margin: 0; padding: 0; }
+    .stat-icon { width: 44px; height: 44px; border-radius: 12px; background: #e8f4ff; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .stat-num { font-size: 22px; font-weight: 800; color: #0077cc; }
+    .stat-label { font-size: 12px; color: #888; }
+
+    /* TRUST BAR */
+    .trust-bar { background: white; border-bottom: 1px solid #e5e7eb; padding: 20px 24px; }
+    .trust-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: #444; }
+    .trust-icon { font-size: 20px; }
+
+    /* SECTIONS */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag { display: inline-block; background: #e8f4ff; color: #0077cc; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+    .section-title { font-size: 36px; font-weight: 800; color: #1a1a1a; margin-bottom: 12px; }
+    .section-sub { color: #666; font-size: 16px; line-height: 1.6; max-width: 560px; }
+
+    /* SERVICES */
+    #services { background: #f8f9fa; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .service-card { background: white; border-radius: 16px; padding: 28px; border: 1px solid #e5e7eb; transition: all 0.3s; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,119,204,0.12); border-color: #0077cc; }
+    .service-icon { font-size: 36px; margin-bottom: 16px; }
+    .service-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: #1a1a1a; }
+    .service-card p { font-size: 14px; color: #666; line-height: 1.6; }
+
+    /* ABOUT */
+    #about { background: white; }
+    .about-inner { display: flex; align-items: center; gap: 60px; }
+    .about-img { width: 440px; flex-shrink: 0; border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, #e8f4ff, #bfdbfe); height: 380px; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+    .about-text { flex: 1; }
+    .about-text p { color: #555; font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
+    .about-list { list-style: none; }
+    .about-list li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #333; margin-bottom: 12px; font-weight: 500; }
+    .about-list li::before { content: "✓"; color: #0077cc; font-weight: 900; font-size: 16px; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: #f8f9fa; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .testi-card { background: white; border-radius: 16px; padding: 28px; border: 1px solid #e5e7eb; }
+    .stars { color: #fbbf24; font-size: 18px; margin-bottom: 14px; }
+    .testi-card p { font-size: 14px; color: #444; line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #0077cc, #003d66); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; }
+    .author-name { font-weight: 700; font-size: 14px; }
+    .author-since { font-size: 12px; color: #888; }
+
+    /* BOOKING */
+    #contact { background: linear-gradient(135deg, #0077cc 0%, #003d66 100%); color: white; }
+    .booking-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    .booking-inner h2 { font-size: 38px; font-weight: 800; margin-bottom: 14px; }
+    .booking-inner p { font-size: 17px; opacity: 0.9; margin-bottom: 40px; }
+    .booking-form { background: white; border-radius: 20px; padding: 40px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #333; margin-bottom: 6px; }
+    .form-group input, .form-group select { width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.3s; }
+    .form-group input:focus, .form-group select:focus { border-color: #0077cc; }
+    .form-full { grid-column: 1 / -1; }
+    .btn-book { width: 100%; padding: 16px; background: #0077cc; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px; transition: all 0.3s; }
+    .btn-book:hover { background: #005fa3; transform: translateY(-2px); }
+    .success-msg { display: none; background: #e0f7ea; border: 1px solid #a8e6c1; color: #1a6b3c; padding: 16px; border-radius: 8px; text-align: center; font-weight: 600; margin-top: 16px; }
+
+    /* FOOTER */
+    footer { background: #0a0a0a; color: #aaa; padding: 40px 24px 24px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+    .footer-brand p { font-size: 14px; line-height: 1.7; margin-top: 12px; color: #888; }
+    .footer-col h4 { color: white; font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a { color: #888; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: white; }
+    .footer-bottom { border-top: 1px solid #222; padding-top: 20px; text-align: center; font-size: 13px; color: #555; }
+
+    @media (max-width: 768px) {
+      .hero-inner { flex-direction: column; }
+      .hero-card { width: 100%; }
+      .hero-text h1 { font-size: 32px; }
+      .services-grid, .testi-grid { grid-template-columns: 1fr; }
+      .about-inner { flex-direction: column; }
+      .about-img { width: 100%; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo-text">Bright<span>Smile</span> Dental</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact" class="nav-cta">Book Appointment</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">⭐ #1 Rated Dentist in Springfield</div>
+      <h1>Your <span>Healthier Smile</span> Starts Here</h1>
+      <p>Modern dental care for the whole family. Gentle, affordable, and always focused on your comfort. Accepting new patients — same week appointments available.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Book Appointment</a>
+        <a href="#services" class="btn-secondary">View Services</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Why Patients Love Us</h3>
+      <div class="stat">
+        <div class="stat-icon">😁</div>
+        <div>
+          <div class="stat-num">2,400+</div>
+          <div class="stat-label">Happy Patients</div>
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">⭐</div>
+        <div>
+          <div class="stat-num">4.9/5</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">📅</div>
+        <div>
+          <div class="stat-num">35 Yrs</div>
+          <div class="stat-label">Serving Springfield</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-icon">🏥</span> Most Insurance Accepted</div>
+    <div class="trust-item"><span class="trust-icon">💳</span> Flexible Payment Plans</div>
+    <div class="trust-item"><span class="trust-icon">🚨</span> Same-Day Emergency Care</div>
+    <div class="trust-item"><span class="trust-icon">🌙</span> Evening & Weekend Hours</div>
+    <div class="trust-item"><span class="trust-icon">👨‍👩‍👧</span> All Ages Welcome</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <span class="section-tag">OUR SERVICES</span>
+    <h2 class="section-title">Everything Your Smile Needs</h2>
+    <p class="section-sub">From routine cleanings to complete smile makeovers — we offer comprehensive dental care under one roof.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🦷</div>
+        <h3>Cleanings & Exams</h3>
+        <p>Regular checkups and professional cleanings to keep your teeth healthy and catch problems early.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Teeth Whitening</h3>
+        <p>Professional in-office whitening that gets your teeth up to 8 shades brighter in a single visit.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">😬</div>
+        <h3>Invisalign & Braces</h3>
+        <p>Straighten your smile discreetly with clear aligners or traditional braces for all ages.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🦴</div>
+        <h3>Dental Implants</h3>
+        <p>Permanent, natural-looking tooth replacement that functions and feels just like your real teeth.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👑</div>
+        <h3>Crowns & Veneers</h3>
+        <p>Restore damaged teeth or transform your smile with custom-crafted crowns and porcelain veneers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚨</div>
+        <h3>Emergency Dentistry</h3>
+        <p>Toothache? Broken tooth? We offer same-day emergency appointments to get you out of pain fast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-inner">
+      <div class="about-img">🦷</div>
+      <div class="about-text">
+        <span class="section-tag">ABOUT US</span>
+        <h2 class="section-title">Springfield's Most Trusted Dental Team</h2>
+        <p>Dr. James Whitfield and his team have been caring for Springfield families for over 35 years. We combine decades of experience with the latest dental technology to give you the best care possible — comfortably and affordably.</p>
+        <p>We believe going to the dentist shouldn't be stressful. That's why we focus on creating a calm, welcoming environment where you and your family always feel at ease.</p>
+        <ul class="about-list">
+          <li>State-of-the-art digital X-rays & 3D imaging</li>
+          <li>Sedation dentistry available for anxious patients</li>
+          <li>Evening and Saturday appointments</li>
+          <li>Accepts Delta Dental, Cigna, MetLife & more</li>
+          <li>0% financing available through CareCredit</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <span class="section-tag">PATIENT REVIEWS</span>
+    <h2 class="section-title">What Our Patients Say</h2>
+    <p class="section-sub">Don't just take our word for it — hear from the patients we've been caring for.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"I've been coming to Bright Smile for 12 years. Dr. Whitfield is the most gentle and professional dentist I've ever had. My whole family comes here now!"</p>
+        <div class="testi-author">
+          <div class="avatar">MS</div>
+          <div>
+            <div class="author-name">Mary S.</div>
+            <div class="author-since">Patient since 2012</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Used to be terrified of the dentist. The team here completely changed that. So patient, so kind. Got my Invisalign here and couldn't be happier with my smile."</p>
+        <div class="testi-author">
+          <div class="avatar">JR</div>
+          <div>
+            <div class="author-name">James R.</div>
+            <div class="author-since">Patient since 2019</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Got a same-day appointment for a broken tooth emergency. They fit me in within 2 hours and fixed it perfectly. Amazing service, fair prices. Highly recommend!"</p>
+        <div class="testi-author">
+          <div class="avatar">LK</div>
+          <div>
+            <div class="author-name">Linda K.</div>
+            <div class="author-since">Patient since 2021</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING / CONTACT -->
+<section id="contact">
+  <div class="booking-inner">
+    <h2>Ready for a Healthier Smile?</h2>
+    <p>Book your appointment online — it only takes 60 seconds.</p>
+    <div class="booking-form">
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="(555) 000-0000" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@email.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select required>
+              <option value="">Select a service...</option>
+              <option>Cleaning & Exam</option>
+              <option>Teeth Whitening</option>
+              <option>Invisalign Consultation</option>
+              <option>Dental Implants</option>
+              <option>Emergency Care</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select>
+              <option>Morning (8am–12pm)</option>
+              <option>Afternoon (12pm–4pm)</option>
+              <option>Evening (4pm–7pm)</option>
+              <option>Saturday</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-book">Request Appointment →</button>
+        <div class="success-msg" id="successMsg">✅ Request received! We'll call you within 2 hours to confirm.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="font-size:20px;font-weight:800;color:white;">BrightSmile Dental</div>
+        <p>Serving Springfield families with compassionate, modern dental care for over 35 years. Your smile is our mission.</p>
+        <p style="margin-top:12px;">📞 (555) 123-4567<br>📍 123 Main Street, Springfield, IL 62701</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Cleanings & Exams</a></li>
+          <li><a href="#">Teeth Whitening</a></li>
+          <li><a href="#">Invisalign</a></li>
+          <li><a href="#">Dental Implants</a></li>
+          <li><a href="#">Emergency Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Office Hours</h4>
+        <ul>
+          <li><a href="#">Mon–Tue: 8am–6pm</a></li>
+          <li><a href="#">Wed–Thu: 8am–5pm</a></li>
+          <li><a href="#">Friday: 8am–3pm</a></li>
+          <li><a href="#">Saturday: 9am–1pm</a></li>
+          <li><a href="#">Sunday: Closed</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Bright Smile Dental. All rights reserved. | Designed by <span style="color:#0077cc;font-weight:700;">Digital Made Right</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('successMsg').style.display = 'block';
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>

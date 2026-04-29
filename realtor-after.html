@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sofia Reyes – Springfield Real Estate Agent</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f9fafb; color: #1a1a1a; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid #e5e7eb; z-index: 999; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; flex-direction: column; }
+    .logo-name { font-size: 20px; font-weight: 800; color: #1a1a1a; letter-spacing: -0.5px; }
+    .logo-name span { color: #15803d; }
+    .logo-tag { font-size: 10px; color: #888; letter-spacing: 2px; font-weight: 600; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { text-decoration: none; color: #555; font-size: 14px; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: #15803d; }
+    .nav-cta { background: #15803d; color: white !important; padding: 10px 22px; border-radius: 8px; font-weight: 700 !important; }
+    .nav-cta:hover { background: #166534 !important; transform: translateY(-2px); transition: all 0.3s; }
+
+    /* HERO */
+    #home { min-height: 100vh; display: flex; align-items: center; padding: 100px 24px 60px; background: linear-gradient(150deg, #f0fdf4 0%, #dcfce7 40%, #f9fafb 100%); }
+    .hero-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 64px; width: 100%; }
+    .hero-text { flex: 1; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 24px; }
+    .hero-text h1 { font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; color: #1a1a1a; }
+    .hero-text h1 span { color: #15803d; }
+    .hero-text p { font-size: 17px; color: #555; line-height: 1.7; margin-bottom: 36px; max-width: 480px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn-green { background: #15803d; color: white; padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; transition: all 0.3s; display: inline-block; }
+    .btn-green:hover { background: #166534; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(21,128,61,0.3); }
+    .btn-outline { background: white; color: #15803d; border: 2px solid #15803d; padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; transition: all 0.3s; display: inline-block; }
+    .btn-outline:hover { background: #f0fdf4; }
+    .hero-stats { display: flex; gap: 32px; }
+    .h-stat { text-align: center; }
+    .h-stat-num { font-size: 28px; font-weight: 800; color: #15803d; }
+    .h-stat-label { font-size: 12px; color: #888; font-weight: 500; }
+    .hero-img { width: 400px; flex-shrink: 0; position: relative; }
+    .agent-card { background: white; border-radius: 24px; padding: 32px; box-shadow: 0 24px 64px rgba(0,0,0,0.1); border: 1px solid #e5e7eb; position: relative; }
+    .agent-photo { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, #15803d, #166534); display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 16px; border: 4px solid #dcfce7; }
+    .agent-name { text-align: center; font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .agent-title { text-align: center; font-size: 13px; color: #15803d; font-weight: 600; margin-bottom: 20px; }
+    .agent-divider { border: none; border-top: 1px solid #f0f0f0; margin-bottom: 20px; }
+    .agent-info { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .a-info-row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #444; }
+    .a-info-icon { width: 32px; height: 32px; background: #f0fdf4; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+    .rating-row { display: flex; align-items: center; gap: 8px; }
+    .stars-green { color: #15803d; font-size: 16px; }
+    .rating-num { font-size: 14px; font-weight: 700; }
+    .rating-count { font-size: 12px; color: #888; }
+    .agent-cta { width: 100%; padding: 13px; background: #15803d; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.3s; text-align: center; display: block; text-decoration: none; }
+    .agent-cta:hover { background: #166534; }
+    .floating-badge { position: absolute; top: -14px; right: 20px; background: #fbbf24; color: #1a1a1a; padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 800; }
+
+    /* TRUST BAR */
+    .trust-bar { background: #15803d; color: white; padding: 16px 24px; }
+    .trust-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; opacity: 0.95; }
+
+    /* SECTIONS */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag { display: inline-block; background: #dcfce7; color: #15803d; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+    .section-title { font-size: 36px; font-weight: 800; margin-bottom: 12px; color: #1a1a1a; }
+    .section-sub { color: #666; font-size: 16px; line-height: 1.6; max-width: 540px; }
+
+    /* LISTINGS */
+    #listings { background: white; }
+    .listings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .listing-card { border-radius: 16px; overflow: hidden; border: 1px solid #e5e7eb; transition: all 0.3s; background: white; }
+    .listing-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.1); }
+    .listing-img { height: 200px; background: linear-gradient(135deg, #dcfce7, #bbf7d0); display: flex; align-items: center; justify-content: center; font-size: 48px; position: relative; }
+    .listing-badge { position: absolute; top: 12px; left: 12px; background: #15803d; color: white; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .listing-body { padding: 20px; }
+    .listing-price { font-size: 22px; font-weight: 800; color: #15803d; margin-bottom: 4px; }
+    .listing-addr { font-size: 14px; color: #444; font-weight: 600; margin-bottom: 8px; }
+    .listing-details { display: flex; gap: 16px; font-size: 13px; color: #888; }
+    .listing-detail { display: flex; align-items: center; gap: 4px; }
+
+    /* ABOUT */
+    #about { background: #f9fafb; }
+    .about-inner { display: flex; align-items: center; gap: 64px; }
+    .about-img-wrap { width: 400px; flex-shrink: 0; }
+    .about-img { background: linear-gradient(135deg, #dcfce7, #86efac); border-radius: 24px; height: 420px; display: flex; align-items: center; justify-content: center; font-size: 100px; }
+    .about-text { flex: 1; }
+    .about-text p { color: #555; font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
+    .achievements { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .ach-card { background: white; border-radius: 12px; padding: 16px; border: 1px solid #e5e7eb; text-align: center; }
+    .ach-num { font-size: 26px; font-weight: 800; color: #15803d; }
+    .ach-label { font-size: 12px; color: #888; margin-top: 2px; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: white; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .testi-card { background: #f9fafb; border-radius: 16px; padding: 28px; border: 1px solid #e5e7eb; transition: all 0.3s; }
+    .testi-card:hover { border-color: #15803d; box-shadow: 0 8px 24px rgba(21,128,61,0.08); }
+    .quote { font-size: 32px; color: #86efac; line-height: 1; margin-bottom: 12px; }
+    .testi-card p { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #15803d, #166534); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; }
+    .author-name { font-weight: 700; font-size: 14px; }
+    .author-sub { font-size: 12px; color: #888; }
+    .testi-stars { color: #fbbf24; font-size: 14px; margin-bottom: 12px; }
+
+    /* CONTACT */
+    #contact { background: #f9fafb; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .contact-left h2 { font-size: 34px; font-weight: 800; margin-bottom: 14px; }
+    .contact-left p { color: #666; font-size: 15px; line-height: 1.7; margin-bottom: 32px; }
+    .info-row { display: flex; gap: 14px; margin-bottom: 20px; align-items: center; }
+    .info-icon { width: 44px; height: 44px; background: #dcfce7; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .info-label { font-size: 12px; color: #888; font-weight: 600; }
+    .info-val { font-size: 15px; font-weight: 700; }
+    .form-box { background: white; border-radius: 20px; padding: 36px; border: 1px solid #e5e7eb; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    .form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #333; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.3s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #15803d; }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .btn-submit { width: 100%; padding: 14px; background: #15803d; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+    .btn-submit:hover { background: #166534; transform: translateY(-2px); }
+    .success-msg { display: none; background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 14px; border-radius: 8px; text-align: center; font-weight: 600; margin-top: 12px; }
+
+    /* FOOTER */
+    footer { background: #0f2318; color: #6b7280; padding: 48px 24px 24px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+    .footer-brand p { font-size: 14px; line-height: 1.7; color: #4b5563; margin-top: 10px; }
+    .footer-col h4 { color: white; font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a { color: #4b5563; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: #4ade80; }
+    .footer-bottom { border-top: 1px solid #1f3028; padding-top: 20px; text-align: center; font-size: 13px; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-inner { flex-direction: column; }
+      .hero-img { width: 100%; }
+      .hero-text h1 { font-size: 32px; }
+      .listings-grid, .testi-grid { grid-template-columns: 1fr; }
+      .about-inner { flex-direction: column; }
+      .about-img-wrap { width: 100%; }
+      .contact-grid, .form-row2 { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+      .achievements { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-name">Sofia <span>Reyes</span></div>
+      <div class="logo-tag">REALTOR® — SPRINGFIELD</div>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#listings">Listings</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact" class="nav-cta">Contact Sofia</a>
+    </div>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">🏡 Springfield's #1 Rated Realtor</div>
+      <h1>Find Your Perfect Home with <span>Sofia Reyes</span></h1>
+      <p>Nearly 20 years of experience, $85M+ in closed sales, and a personal commitment to getting you the best deal — every single time.</p>
+      <div class="hero-btns">
+        <a href="#listings" class="btn-green">Browse Listings</a>
+        <a href="#contact" class="btn-outline">Get Free Consultation</a>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><div class="h-stat-num">$85M+</div><div class="h-stat-label">Closed Sales</div></div>
+        <div class="h-stat"><div class="h-stat-num">400+</div><div class="h-stat-label">Happy Clients</div></div>
+        <div class="h-stat"><div class="h-stat-num">18 Days</div><div class="h-stat-label">Avg. Days to Close</div></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="agent-card">
+        <div class="floating-badge">⭐ Top 1% Agent</div>
+        <div class="agent-photo">👩</div>
+        <div class="agent-name">Sofia Reyes</div>
+        <div class="agent-title">Realtor® | DRE# 01924837</div>
+        <hr class="agent-divider">
+        <div class="agent-info">
+          <div class="a-info-row"><div class="a-info-icon">📞</div>(555) 246-8013</div>
+          <div class="a-info-row"><div class="a-info-icon">📍</div>Keller Williams Springfield</div>
+          <div class="a-info-row"><div class="a-info-icon">🌐</div>English & Spanish</div>
+        </div>
+        <div class="rating-row" style="margin-bottom:20px;">
+          <span class="stars-green">★★★★★</span>
+          <span class="rating-num">5.0</span>
+          <span class="rating-count">(247 Google reviews)</span>
+        </div>
+        <a href="#contact" class="agent-cta">Schedule a Call →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">🏆 Top 1% Keller Williams</div>
+    <div class="trust-item">📋 CNE Certified Negotiator</div>
+    <div class="trust-item">💎 Luxury Homes Specialist</div>
+    <div class="trust-item">⚡ 18-Day Average Close</div>
+    <div class="trust-item">🤝 400+ Families Helped</div>
+  </div>
+</div>
+
+<section id="listings">
+  <div class="section-inner">
+    <span class="section-tag">ACTIVE LISTINGS</span>
+    <h2 class="section-title">Featured Properties</h2>
+    <p class="section-sub">Handpicked homes in Springfield's best neighborhoods. Updated daily.</p>
+    <div class="listings-grid">
+      <div class="listing-card">
+        <div class="listing-img">🏡<div class="listing-badge">FOR SALE</div></div>
+        <div class="listing-body">
+          <div class="listing-price">$385,000</div>
+          <div class="listing-addr">124 Maple Avenue, Springfield</div>
+          <div class="listing-details">
+            <div class="listing-detail">🛏 3 beds</div>
+            <div class="listing-detail">🚿 2 baths</div>
+            <div class="listing-detail">📐 1,840 sqft</div>
+          </div>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-img" style="background:linear-gradient(135deg,#bbf7d0,#86efac);">🏠<div class="listing-badge">JUST LISTED</div></div>
+        <div class="listing-body">
+          <div class="listing-price">$529,000</div>
+          <div class="listing-addr">88 Elmwood Drive, Springfield</div>
+          <div class="listing-details">
+            <div class="listing-detail">🛏 4 beds</div>
+            <div class="listing-detail">🚿 3 baths</div>
+            <div class="listing-detail">📐 2,400 sqft</div>
+          </div>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-img" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);">🏘<div class="listing-badge">OPEN HOUSE</div></div>
+        <div class="listing-body">
+          <div class="listing-price">$299,000</div>
+          <div class="listing-addr">310 Birch Street, Millbrook</div>
+          <div class="listing-details">
+            <div class="listing-detail">🛏 2 beds</div>
+            <div class="listing-detail">🚿 2 baths</div>
+            <div class="listing-detail">📐 1,350 sqft</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="about-inner">
+      <div class="about-img-wrap">
+        <div class="about-img">👩‍💼</div>
+      </div>
+      <div class="about-text">
+        <span class="section-tag">ABOUT SOFIA</span>
+        <h2 class="section-title">20 Years. 400+ Families. One Goal.</h2>
+        <p>Sofia Reyes has been one of Springfield's most trusted real estate professionals since 2005. Born and raised in the area, she brings unmatched local knowledge and a genuine passion for helping families find their perfect home.</p>
+        <p>Sofia is a certified Negotiation Expert (CNE) and Luxury Homes Specialist, consistently ranking in the top 1% of Keller Williams agents nationally. She speaks English and Spanish fluently — because every family deserves to be heard.</p>
+        <div class="achievements">
+          <div class="ach-card"><div class="ach-num">$85M+</div><div class="ach-label">Total Closed Sales</div></div>
+          <div class="ach-card"><div class="ach-num">400+</div><div class="ach-label">Clients Helped</div></div>
+          <div class="ach-card"><div class="ach-num">18</div><div class="ach-label">Avg Days to Close</div></div>
+          <div class="ach-card"><div class="ach-num">5.0★</div><div class="ach-label">Google Rating</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="section-inner">
+    <span class="section-tag">CLIENT REVIEWS</span>
+    <h2 class="section-title">What Clients Say About Sofia</h2>
+    <p class="section-sub">Real stories from real families Sofia has helped buy and sell in Springfield.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="quote">"</div>
+        <p>Sofia made buying our first home completely stress-free. She was patient, always available, and got us $12,000 below asking price. We couldn't have done it without her.</p>
+        <div class="testi-author">
+          <div class="avatar">JF</div>
+          <div><div class="author-name">The Johnson Family</div><div class="author-sub">First-time buyers, Springfield</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="quote">"</div>
+        <p>We listed on a Thursday, had 9 showings by Sunday, and accepted an offer above asking price on Monday. Sofia's marketing is unlike anything we've seen before.</p>
+        <div class="testi-author">
+          <div class="avatar">MD</div>
+          <div><div class="author-name">Mark & Carol D.</div><div class="author-sub">Home sellers, Millbrook</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="quote">"</div>
+        <p>Relocated from Chicago and knew nobody. Sofia guided us through everything remotely — virtual tours, digital signing, the works. Closed in 3 weeks. Absolutely remarkable.</p>
+        <div class="testi-author">
+          <div class="avatar">AP</div>
+          <div><div class="author-name">Alex & Priya S.</div><div class="author-sub">Relocation buyers</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="section-tag">GET IN TOUCH</span>
+        <h2 class="section-title">Let's Find Your Next Home</h2>
+        <p>Whether you're buying, selling, or just exploring your options — Sofia offers a free no-pressure consultation to help you understand the market and your options.</p>
+        <div class="info-row"><div class="info-icon">📞</div><div><div class="info-label">Phone</div><div class="info-val">(555) 246-8013</div></div></div>
+        <div class="info-row"><div class="info-icon">✉️</div><div><div class="info-label">Email</div><div class="info-val">sofia@sofiareyes-realty.com</div></div></div>
+        <div class="info-row"><div class="info-icon">📍</div><div><div class="info-label">Office</div><div class="info-val">Keller Williams, Springfield IL</div></div></div>
+      </div>
+      <div class="form-box">
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row2">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="John" required /></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith" required /></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="john@email.com" required /></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="(555) 000-0000" /></div>
+          <div class="form-group">
+            <label>I'm looking to...</label>
+            <select required>
+              <option value="">Select one...</option>
+              <option>Buy a Home</option>
+              <option>Sell My Home</option>
+              <option>Buy & Sell</option>
+              <option>Just Exploring</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message (optional)</label><textarea placeholder="Tell me about your situation..."></textarea></div>
+          <button type="submit" class="btn-submit">Send Message →</button>
+          <div class="success-msg" id="successMsg">✅ Got it! Sofia will reach out within 2 hours.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="font-size:20px;font-weight:800;color:white;">Sofia <span style="color:#4ade80;">Reyes</span></div>
+        <p>Serving Springfield families with honest, expert real estate guidance since 2005. Your dream home is closer than you think.</p>
+        <p style="margin-top:12px;">📞 (555) 246-8013 &nbsp;|&nbsp; 📍 Keller Williams, Springfield IL</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Buy a Home</a></li>
+          <li><a href="#">Sell Your Home</a></li>
+          <li><a href="#">Luxury Homes</a></li>
+          <li><a href="#">First-Time Buyers</a></li>
+          <li><a href="#">Relocation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Active Listings</a></li>
+          <li><a href="#">Market Reports</a></li>
+          <li><a href="#">About Sofia</a></li>
+          <li><a href="#">Client Reviews</a></li>
+          <li><a href="#">Free Consultation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Sofia Reyes Real Estate | DRE# 01924837 | Keller Williams Springfield | Designed by <span style="color:#4ade80;font-weight:700;">Digital Made Right</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('successMsg').style.display = 'block';
+    e.target.reset();
+  }
+</script>
+</body>
+</html>

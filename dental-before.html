@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bright Smile Dental</title>
+<style>
+  body { background: #cccccc; font-family: Times New Roman, serif; margin: 0; padding: 0; }
+  table { width: 100%; }
+  .header { background: #003366; color: yellow; text-align: center; padding: 10px; }
+  .header h1 { font-size: 28px; margin: 0; text-shadow: 2px 2px red; }
+  .header p { color: #00ff00; font-size: 12px; margin: 4px 0; }
+  .nav { background: #336699; padding: 5px; text-align: center; }
+  .nav a { color: white; text-decoration: underline; margin: 0 8px; font-size: 13px; font-family: Arial; }
+  .nav a:hover { color: yellow; }
+  .marquee-bar { background: #ffff00; color: red; font-weight: bold; font-size: 13px; padding: 4px; overflow: hidden; }
+  .main { display: flex; padding: 10px; gap: 10px; }
+  .sidebar { width: 160px; background: #336699; padding: 10px; flex-shrink: 0; }
+  .sidebar h3 { color: yellow; font-size: 14px; margin: 0 0 8px; text-transform: uppercase; border-bottom: 1px solid yellow; }
+  .sidebar ul { list-style: none; padding: 0; margin: 0; }
+  .sidebar ul li { margin-bottom: 6px; }
+  .sidebar ul li a { color: #00ff00; font-size: 12px; text-decoration: underline; }
+  .content { flex: 1; background: white; padding: 12px; }
+  .content h2 { color: #003366; font-size: 20px; border-bottom: 3px solid red; padding-bottom: 4px; }
+  .content p { font-size: 13px; color: #333; line-height: 1.5; }
+  .content img { border: 3px solid #003366; float: right; margin: 0 0 10px 10px; width: 160px; height: 110px; background: #ddd; display: flex; align-items: center; justify-content: center; }
+  .welcome-box { background: #ffffcc; border: 2px dashed red; padding: 10px; margin-bottom: 12px; text-align: center; }
+  .welcome-box h3 { color: red; font-size: 16px; margin: 0 0 4px; }
+  .welcome-box p { font-size: 12px; margin: 0; }
+  .services-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .services-table th { background: #003366; color: white; padding: 6px; font-size: 13px; text-align: left; }
+  .services-table td { border: 1px solid #999; padding: 6px; font-size: 12px; background: #f5f5f5; }
+  .services-table tr:nth-child(even) td { background: #e8e8e8; }
+  .right-col { width: 170px; background: #ffffee; border: 1px solid #999; padding: 10px; flex-shrink: 0; }
+  .right-col h4 { color: #003366; font-size: 13px; margin: 0 0 8px; text-decoration: underline; }
+  .right-col p { font-size: 11px; color: #555; line-height: 1.4; }
+  .special-box { background: #ff9900; border: 2px solid red; padding: 8px; text-align: center; margin-bottom: 10px; }
+  .special-box p { font-size: 12px; font-weight: bold; color: white; margin: 0; }
+  .hours-box { background: #e0f0ff; border: 1px solid #336699; padding: 8px; font-size: 11px; }
+  .hours-box p { margin: 2px 0; }
+  .footer { background: #003366; color: #aaa; text-align: center; padding: 10px; font-size: 11px; font-family: Arial; margin-top: 10px; }
+  .footer a { color: #00ff00; }
+  .img-placeholder { background: linear-gradient(135deg, #b0c4de, #87ceeb); width: 160px; height: 110px; display: inline-flex; align-items: center; justify-content: center; border: 3px solid #003366; float: right; margin: 0 0 10px 10px; font-size: 11px; color: #333; text-align: center; }
+  .counter { font-size: 11px; color: #666; }
+  blink { animation: blink 1s step-start infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🦷 BRIGHT SMILE DENTAL 🦷</h1>
+  <p>DR. JAMES WHITFIELD D.D.S — SERVING SPRINGFIELD SINCE 1987</p>
+  <p style="color:#ffcc00;font-size:11px;">★★★ ACCEPTING NEW PATIENTS ★★★</p>
+</div>
+
+<div class="nav">
+  <a href="#">HOME</a> |
+  <a href="#">ABOUT US</a> |
+  <a href="#">SERVICES</a> |
+  <a href="#">PATIENT INFO</a> |
+  <a href="#">CONTACT US</a> |
+  <a href="#">SITEMAP</a>
+</div>
+
+<div class="marquee-bar">
+  <marquee>🦷 SPECIAL OFFER: FREE TEETH WHITENING WITH NEW PATIENT EXAM!! CALL NOW: (555) 123-4567 🦷 NOW ACCEPTING MOST INSURANCE PLANS 🦷 EVENING APPOINTMENTS AVAILABLE 🦷</marquee>
+</div>
+
+<div class="main">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>Quick Links</h3>
+    <ul>
+      <li><a href="#">New Patients</a></li>
+      <li><a href="#">Appointments</a></li>
+      <li><a href="#">Insurance Info</a></li>
+      <li><a href="#">Patient Forms</a></li>
+      <li><a href="#">Directions</a></li>
+      <li><a href="#">Payment Plans</a></li>
+      <li><a href="#">Emergency Care</a></li>
+      <li><a href="#">Photo Gallery</a></li>
+      <li><a href="#">Testimonials</a></li>
+      <li><a href="#">Links</a></li>
+    </ul>
+    <br>
+    <h3>Contact Us</h3>
+    <p style="color:white;font-size:11px;line-height:1.6;">
+      📞 (555) 123-4567<br>
+      📠 (555) 123-4568<br>
+      ✉ info@brightsmile.com<br><br>
+      123 Main Street<br>
+      Springfield, IL 62701
+    </p>
+    <br>
+    <div style="background:#ffff00;padding:5px;text-align:center;">
+      <p style="font-size:10px;color:red;font-weight:bold;margin:0;">CLICK HERE<br>to view our<br>SPECIALS!</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="welcome-box">
+      <h3>⭐ WELCOME TO BRIGHT SMILE DENTAL! ⭐</h3>
+      <p>Your Springfield Family Dentist — <blink><b style="color:red;">NOW ACCEPTING NEW PATIENTS!</b></blink></p>
+    </div>
+
+    <div class="img-placeholder">📷<br>Office Photo<br>Coming Soon</div>
+
+    <h2>About Our Practice</h2>
+    <p>Welcome to Bright Smile Dental, where we have been serving the Springfield community for over 35 years! Dr. James Whitfield and his dedicated staff are committed to providing you and your family with the highest quality dental care in a warm and friendly environment.</p>
+    <p>We offer a full range of dental services for patients of all ages. Whether you need a routine cleaning, a filling, or a complete smile makeover, we are here for you. We accept most major insurance plans and offer flexible payment options.</p>
+    <p>Please browse our website to learn more about our services, meet our team, and find out how to become a new patient. We look forward to seeing your smile!</p>
+
+    <h2>Our Services</h2>
+    <table class="services-table">
+      <tr><th>Service</th><th>Description</th></tr>
+      <tr><td>Cleanings & Exams</td><td>Routine checkups and professional cleaning</td></tr>
+      <tr><td>Fillings</td><td>Tooth-colored composite fillings</td></tr>
+      <tr><td>Crowns & Bridges</td><td>Restore damaged or missing teeth</td></tr>
+      <tr><td>Teeth Whitening</td><td>Professional in-office whitening</td></tr>
+      <tr><td>Root Canals</td><td>Save infected teeth</td></tr>
+      <tr><td>Dentures</td><td>Full and partial dentures</td></tr>
+      <tr><td>Orthodontics</td><td>Braces and Invisalign</td></tr>
+      <tr><td>Implants</td><td>Permanent tooth replacement</td></tr>
+    </table>
+
+    <br>
+    <p style="font-size:11px;color:#666;">Last Updated: March 2019 &nbsp;|&nbsp; <span class="counter">Visitors: 002847</span></p>
+  </div>
+
+  <!-- Right Column -->
+  <div class="right-col">
+    <div class="special-box">
+      <p>🎉 NEW PATIENT SPECIAL!<br>FREE Exam + X-Rays<br>($150 value!)</p>
+    </div>
+
+    <h4>Office Hours</h4>
+    <div class="hours-box">
+      <p><b>Mon:</b> 8am - 5pm</p>
+      <p><b>Tue:</b> 8am - 6pm</p>
+      <p><b>Wed:</b> 8am - 5pm</p>
+      <p><b>Thu:</b> 8am - 6pm</p>
+      <p><b>Fri:</b> 8am - 3pm</p>
+      <p><b>Sat:</b> 9am - 1pm</p>
+      <p><b>Sun:</b> CLOSED</p>
+    </div>
+    <br>
+    <h4>What Patients Say</h4>
+    <p>"Dr. Whitfield is the best! Very gentle and professional."<br><i>— Mary S.</i></p>
+    <p>"Great staff, always on time!"<br><i>— Bob K.</i></p>
+    <br>
+    <h4>Insurance</h4>
+    <p>We accept Delta Dental, MetLife, Cigna, Aetna, BlueCross and most other major plans.</p>
+    <br>
+    <div style="border:2px solid red;padding:5px;text-align:center;background:#fff0f0;">
+      <p style="font-size:10px;color:red;font-weight:bold;margin:0;">DENTAL EMERGENCY?<br>Call us NOW!<br>(555) 123-4567</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>© 2019 Bright Smile Dental | 123 Main Street, Springfield, IL 62701 | <a href="#">Privacy Policy</a> | <a href="#">Sitemap</a></p>
+  <p style="font-size:10px;margin-top:4px;">Best viewed in Internet Explorer 800x600 resolution</p>
+</div>
+
+</body>
+</html>
