@@ -208,6 +208,12 @@
       cursor: pointer; transition: all 0.3s;
     }
     .btn-submit:hover { opacity: 0.9; transform: translateY(-2px); }
+    .field-error {
+      display: none; color: #e53e3e; font-size: 12px;
+      font-weight: 600; margin-top: 5px;
+    }
+    .field-error.visible { display: block; }
+    .input-error { border-color: #e53e3e !important; background: #fff5f5; }
     .success-msg {
       display: none; background: #e0f7ea; border: 1px solid #a8e6c1;
       color: #1a6b3c; padding: 16px; border-radius: 8px;
@@ -426,42 +432,54 @@
     <h2 class="section-title">Let's Get Started</h2>
     <p class="section-sub">Fill out the form and we'll get back to you within 24 hours.</p>
     <div class="contact-form">
-      <form onsubmit="handleSubmit(event)">
+      <form id="contactForm">
+        <input type="hidden" name="access_key" value="ec803818-070c-4936-9790-df4449cf7264">
+        <input type="hidden" name="subject" value="New Lead from Digital Made Right Website">
+
         <div class="form-group">
           <label>Your Name</label>
-          <input type="text" placeholder="John Smith" required />
+          <input type="text" id="f-name" name="name" placeholder="John Smith" />
+          <span class="field-error" id="err-name">⚠ Please enter your name</span>
         </div>
         <div class="form-group">
           <label>Business Name</label>
-          <input type="text" placeholder="Your Business" required />
+          <input type="text" id="f-business" name="business" placeholder="Your Business" />
+          <span class="field-error" id="err-business">⚠ Please enter your business name</span>
         </div>
         <div class="form-group">
           <label>Email</label>
-          <input type="email" placeholder="john@yourbusiness.com" required />
+          <input type="email" id="f-email" name="email" placeholder="john@yourbusiness.com" />
+          <span class="field-error" id="err-email">⚠ Please enter a valid email</span>
         </div>
         <div class="form-group">
           <label>Phone (optional)</label>
-          <input type="tel" placeholder="(555) 000-0000" />
+          <input type="tel" name="phone" placeholder="(555) 000-0000" />
         </div>
         <div class="form-group">
           <label>What do you need?</label>
-          <select required>
+          <select id="f-service" name="service">
             <option value="">Select a service...</option>
             <option>Website Only</option>
             <option>Social Media Pages Only</option>
             <option>Website + Social Media</option>
             <option>Not sure yet — let's talk</option>
           </select>
+          <span class="field-error" id="err-service">⚠ Please select a service</span>
         </div>
         <div class="form-group">
           <label>Tell us about your project</label>
-          <textarea placeholder="Share some details about your business and what you're looking for..."></textarea>
+          <textarea name="message" placeholder="Share some details about your business and what you're looking for..."></textarea>
         </div>
-        <button type="submit" class="btn-submit">Send Message →</button>
-        <div class="success-msg" id="successMsg">
-          ✅ Message sent! We'll be in touch within 24 hours.
-        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">Send Message →</button>
       </form>
+
+      <!-- Success State (hidden by default) -->
+      <div id="successBox" style="display:none; text-align:center; padding:40px 20px;">
+        <div style="font-size:56px; margin-bottom:16px;">🎉</div>
+        <h3 style="font-size:22px; font-weight:800; color:#1a1a1a; margin-bottom:10px;">Message Received!</h3>
+        <p style="color:#555; font-size:15px; line-height:1.6;">Thanks for reaching out! We'll review your request and get back to you within <strong>24 hours</strong>.</p>
+        <p style="color:#0052CC; font-size:14px; font-weight:600; margin-top:16px;">Keep an eye on your inbox 📬</p>
+      </div>
     </div>
   </div>
 </section>
@@ -483,11 +501,78 @@
     document.getElementById('mobileMenu').classList.remove('open');
     document.getElementById('hamburger').classList.remove('open');
   }
-  function handleSubmit(e) {
+
+  // Form validation + Web3Forms submit
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    document.getElementById('successMsg').style.display = 'block';
-    e.target.reset();
-  }
+
+    const name    = document.getElementById('f-name');
+    const business = document.getElementById('f-business');
+    const email   = document.getElementById('f-email');
+    const service = document.getElementById('f-service');
+
+    let valid = true;
+
+    // Reset errors
+    ['f-name','f-business','f-email','f-service'].forEach(id => {
+      document.getElementById(id).classList.remove('input-error');
+    });
+    ['err-name','err-business','err-email','err-service'].forEach(id => {
+      document.getElementById(id).classList.remove('visible');
+    });
+
+    // Validate
+    if (!name.value.trim()) {
+      name.classList.add('input-error');
+      document.getElementById('err-name').classList.add('visible');
+      valid = false;
+    }
+    if (!business.value.trim()) {
+      business.classList.add('input-error');
+      document.getElementById('err-business').classList.add('visible');
+      valid = false;
+    }
+    if (!email.value.trim() || !email.value.includes('@')) {
+      email.classList.add('input-error');
+      document.getElementById('err-email').classList.add('visible');
+      valid = false;
+    }
+    if (!service.value) {
+      service.classList.add('input-error');
+      document.getElementById('err-service').classList.add('visible');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    // Submit to Web3Forms
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    const data = new FormData(this);
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+    const json = await res.json();
+
+    if (json.success) {
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('successBox').style.display = 'block';
+    } else {
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again.');
+    }
+  });
+
+  // Clear error on input
+  ['f-name','f-business','f-email','f-service'].forEach(id => {
+    document.getElementById(id).addEventListener('input', function() {
+      this.classList.remove('input-error');
+      const errId = 'err-' + id.replace('f-','');
+      const err = document.getElementById(errId);
+      if (err) err.classList.remove('visible');
+    });
+  });
 </script>
 
 </body>
